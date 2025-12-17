@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Your Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #5bc0de;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #31b0d5;
+        }
+    </style>
+    <script>
+        function getCakeFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const cakeName = params.get("cake");
+            if (cakeName) {
+                document.getElementById("cake").value = cakeName;
+            }
+        }
+        window.onload = getCakeFromURL;
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Place Your Order</h1>
+        <form action="order_success.html" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+
+            <label for="address">Delivery Address</label>
+            <textarea id="address" name="address" rows="4" placeholder="Enter your full delivery address" required></textarea>
+
+            <label for="cake">Selected Cake</label>
+            <input type="text" id="cake" name="cake" readonly required>
+
+            <label for="quantity">Quantity</label>
+            <select id="quantity" name="quantity" required>
+                <option value="">-- Select Quantity --</option>
+                <option value="0.5kg">½ kg</option>
+                <option value="1kg">1 kg</option>
+                <option value="2kg">2 kg</option>
+            </select>
+
+            <button type="submit">Submit Order</button>
+        </form>
+    </div>
+
+</body>
+</html>
